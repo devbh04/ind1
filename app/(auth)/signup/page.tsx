@@ -19,6 +19,7 @@ import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { useUserStore } from "@/store/signUpStore";
 import { BASE_URL } from "@/utils/constants";
+import { PWAInstallButton } from "@/components/shared/PWAInstallButton";
 
 const formSchema = z
   .object({
@@ -111,6 +112,7 @@ const SignUp = () => {
 
   return (
     <div className="absolute inset-0 h-screen w-screen bg-white bg-[linear-gradient(to_right,#80808012_1px,transparent_1px),linear-gradient(to_bottom,#80808012_1px,transparent_1px)] bg-[size:24px_24px]">
+      <PWAInstallButton />
       <div className="h-screen p-4 lg:flex-row flex flex-col items-center justify-center">
         {/* Mobile LOGO */}
         <div className="lg:hidden flex p-6">
