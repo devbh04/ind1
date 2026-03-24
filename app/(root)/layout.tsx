@@ -34,9 +34,9 @@ export default function RootLayout({
   }
 
   return (
-    <main className="min-h-screen flex flex-col bg-white">
+    <main className="min-h-screen flex flex-col bg-surface font-body text-on-surface selection:bg-secondary-fixed selection:text-on-secondary-fixed">
       <AppBar />
-      <div className="flex-1 bg-white py-4 px-4 lg:px-16">
+      <div className="flex-1 w-full">
         {children}
       </div>
       <Footer />

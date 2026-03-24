@@ -9,8 +9,8 @@ const geistSans = Work_Sans({
 });
 
 export const metadata: Metadata = {
-  title: "CodeVibe",
-  description: "CodeVibe- Leetcode Killer",
+  title: "Hackify",
+  description: "Hackify- Hackathons, Internships, Mentorship",
 };
 
 export default function RootLayout({
@@ -22,9 +22,11 @@ export default function RootLayout({
     <html lang="en">
       <head>
         <script defer src="https://cloud.umami.is/script.js" data-website-id="5179aa5d-92b8-452a-82ef-291c9c806a27"></script>
+        <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;600;800&display=swap" rel="stylesheet" />
+        <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet" />
       </head>
       <body
-        className={`${geistSans.className} h-screen text-black bg-slate-100`}
+        className={`${geistSans.className} min-h-screen bg-surface text-on-surface`}
       >
         <Toaster />
         {children}

@@ -411,9 +411,9 @@ const AppBar = () => {
 
   return (
     <>
-      <div className="p-4 bg-white flex justify-between items-center border-b shadow-xs sticky top-0 z-30">
+      <div className="px-4 lg:px-8 py-4 bg-[#f8faf9]/80 backdrop-blur-xl shadow-[0_8px_32px_rgba(25,28,28,0.06)] flex justify-between items-center sticky top-0 z-30 transition-all">
         {/* Left section: Logo + Search bar */}
-        <div className="flex items-center flex-grow space-x-4 lg:space-x-6">
+        <div className="flex items-center flex-grow space-x-4 lg:space-x-8">
           {/* Mobile menu button */}
           <button
             className="lg:hidden"
@@ -422,19 +422,19 @@ const AppBar = () => {
               setSearchFocused(false);
             }}
           >
-            <Menu className="h-6 w-6" />
+            <Menu className="h-6 w-6 text-[#1c1b1b]" />
           </button>
 
           {/* Logo */}
           <Link href="/" className="flex items-center flex-shrink-0">
-            <img src="/hacklogo.png" alt="Logo" className="w-32" />
+            <div className="text-2xl font-extrabold tracking-tighter text-[#1c1b1b]">Hackify</div>
           </Link>
 
           {/* Search bar (visible only on lg+) */}
           <div
-            className={`hidden lg:flex relative items-center border border-slate-300 rounded-full px-4 transition-all duration-300 ${getSearchBarWidth()}`}
+            className={`hidden lg:flex relative items-center bg-surface-container-highest rounded-full px-4 transition-all duration-300 ${getSearchBarWidth()}`}
           >
-            <Search className="h-5 w-5" />
+            <Search className="h-5 w-5 text-on-surface-variant" />
             <Input
               placeholder="Search Opportunity..."
               className="border-none shadow-none focus-visible:border-ring focus-visible:ring-ring/50 focus-visible:ring-[0px] w-full"
@@ -458,40 +458,44 @@ const AppBar = () => {
         </div>
 
         {/* Right section */}
-        <div className="flex items-center space-x-2 lg:space-x-4">
+        <div className="flex items-center justify-end space-x-4 lg:space-x-8">
           {/* Nav links (lg+) */}
-          <div className="hidden lg:flex items-center space-x-2">
+          <div className="hidden lg:flex items-center space-x-8">
+            <Link
+              href="/hackathon"
+              className="text-[#414942] font-semibold hover:text-[#1c1b1b] transition-colors hover:scale-105 duration-300 ease-in-out"
+            >
+              Hackathons
+            </Link>
             <Link
               href="/internship"
-              className="text-black hover:bg-slate-50 hover:border border border-white hover:border-slate-200 p-2 rounded-full"
+              className="text-[#414942] font-semibold hover:text-[#1c1b1b] transition-colors hover:scale-105 duration-300 ease-in-out"
             >
               Internships
             </Link>
             <Link
               href="/courses"
-              className="text-black hover:bg-slate-50 hover:border border border-white hover:border-slate-200 p-2 rounded-full"
+              className="text-[#414942] font-semibold hover:text-[#1c1b1b] transition-colors hover:scale-105 duration-300 ease-in-out"
             >
               Courses
             </Link>
             <Link
-              href="/hackathon"
-              className="text-black hover:bg-slate-50 hover:border border border-white hover:border-slate-200 p-2 rounded-full"
-            >
-              Hackathons
-            </Link>
-            <Link
               href="/mentorship"
-              className="text-black hover:bg-slate-50 hover:border border border-white hover:border-slate-200 p-2 rounded-full"
+              className="text-[#414942] font-semibold hover:text-[#1c1b1b] transition-colors hover:scale-105 duration-300 ease-in-out"
             >
-              Mentorships
+              Mentors
             </Link>
-            <div className="border-solid border-l border-slate-300 h-10"></div>
           </div>
 
-          {/* Icons */}
-          <Link href={"/profile"}>
-            <User className="h-6 w-6 lg:h-8 lg:w-8" />
-          </Link>
+          <div className="flex items-center space-x-6">
+            <Link href={"/profile"} className="hover:scale-105 transition-transform">
+              <User className="h-6 w-6 text-[#1c1b1b]" />
+            </Link>
+            
+            <button className="hidden lg:block bg-on-primary-fixed text-surface px-6 py-2.5 rounded-full font-semibold hover:scale-105 transition-all duration-300 active:scale-95">
+              Host Opportunity
+            </button>
+          </div>
 
           {/* Mobile search icon */}
           <div className="lg:hidden">
